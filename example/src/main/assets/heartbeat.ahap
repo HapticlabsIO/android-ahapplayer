@@ -1,0 +1,27 @@
+{
+  "Version": 1.0,
+  "Metadata": {
+    "Project": "android-ahapplayer example",
+    "Description": "Three heartbeats, each a strong and a lighter transient."
+  },
+  "Pattern": [
+    { "Event": { "Time": 0.0, "EventType": "HapticTransient", "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 1.0 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.2 } ] } },
+    { "Event": { "Time": 0.18, "EventType": "HapticTransient", "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 0.6 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.6 } ] } },
+    { "Event": { "Time": 0.9, "EventType": "HapticTransient", "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 1.0 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.2 } ] } },
+    { "Event": { "Time": 1.08, "EventType": "HapticTransient", "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 0.6 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.6 } ] } },
+    { "Event": { "Time": 1.8, "EventType": "HapticTransient", "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 1.0 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.2 } ] } },
+    { "Event": { "Time": 1.98, "EventType": "HapticTransient", "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 0.6 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.6 } ] } }
+  ]
+}

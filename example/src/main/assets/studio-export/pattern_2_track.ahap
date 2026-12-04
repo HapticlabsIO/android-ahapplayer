@@ -1,0 +1,21 @@
+{
+  "Version": 1,
+  "Metadata": {
+    "Project": "Example",
+    "Created": "03 December 2026",
+    "Description": "A Hapticlabs Track converted to an AHAP file.\nPROJECT_NAME=Example\nTRACK_NAME=Track Pattern 2\nTOTAL_DURATION=2\nAUDIO_FILES=[]\nAHAP_FILES=[]\nABSOLUTE_FREQUENCIES=1"
+  },
+  "Pattern": [
+    { "Event": { "EventType": "HapticContinuous", "Time": 0.5, "EventDuration": 1.5, "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 1 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0 } ] } },
+    { "ParameterCurve": { "ParameterID": "HapticIntensityControl", "Time": 0.5, "ParameterCurveControlPoints": [
+      { "Time": 0, "ParameterValue": 0 },
+      { "Time": 0.75, "ParameterValue": 1 },
+      { "Time": 1.5, "ParameterValue": 0 } ] } },
+    { "ParameterCurve": { "ParameterID": "HapticSharpnessControl", "Time": 0.5, "ParameterCurveControlPoints": [
+      { "Time": 0, "ParameterValue": 0.2 },
+      { "Time": 0.75, "ParameterValue": 0.9 },
+      { "Time": 1.5, "ParameterValue": 0.2 } ] } }
+  ]
+}
