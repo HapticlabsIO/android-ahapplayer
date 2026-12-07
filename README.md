@@ -43,7 +43,7 @@ What doesn't play is logged as a warning: `AudioContinuous` events, the `AudioPi
 
 - **Sharpness** plays as the engine's frequency, as both stand for where in the range of the device's actuator a vibration plays: 0 at the lowest frequency it plays, 1 at the highest.
 - **Absolute frequencies:** In a file whose `Metadata`'s `Description` has the line `ABSOLUTE_FREQUENCIES=1`, sharpness stands for the frequency an iPhone plays it at, from 80 Hz for 0 through 135 Hz for 0.5 to 230 Hz for 1, and plays at that frequency on the device's actuator, as far as its [`frequencyRange`](#val-frequencyrange-frequencyrange) reaches. That's the inverse of how Hapticlabs Studio's AHAP exports turn frequencies into sharpness, so an exported .ahap file with that line plays the frequencies of its track. The line applies to the file it's in, not to the files its `AHAP_FILES` lists.
-- **Transient events** play as a pulse around their time: one period of their frequency, as [the engine](https://github.com/HapticlabsIO/android-haptics-engine#how-haptics-play) plays pulses. On haptic support levels 1, 2 and 4 that's one of Android's short primitives: a low tick for a frequency up to 0.22, a click up to 0.78, and a tick above, with the event's intensity as its scale.
+- **Transient events** play as a pulse around their time: one period of their frequency, as [the engine](https://github.com/HapticlabsIO/android-haptics-engine#how-haptics-play) plays pulses. On haptic support levels 1, 2 and 4 that's a short burst among the vibration, or with `play`'s `accuratePulses` one of Android's short primitives: a low tick for a frequency up to 0.22, a click up to 0.78, and a tick above, with the event's intensity as its scale.
 - **Envelope times** are adjusters in Core Haptics, which doesn't document how long they last. Here, 0 is no time at all and 1 is a second, growing exponentially in between: 0.5 is 0.09 s, and 0.75 is 0.31 s.
 - **Continuous events** play for 30 s at most, like in Core Haptics.
 
@@ -55,7 +55,7 @@ How the haptics then play depends on the haptic support level: the device's `hap
 | 1 | Turned on while the mixed amplitude isn't 0 | Played alongside |
 | 2 | Amplitude steps following the mixed amplitude | Played alongside |
 | 3 | An OGG with the haptics and the audio | In the OGG |
-| 4 | Envelope effects following the mixed amplitude and frequency | Played alongside |
+| 4 | Envelope effects following the mixed amplitude and frequency, or the haptics engine of the OS on the devices that have one | Played alongside |
 
 ## Public Member Functions
 
@@ -77,6 +77,7 @@ fun play(
     amplitudeScale: Double = 1.0,
     frequencyOffset: Double = 0.0,
     durationScale: Double = 1.0,
+    accuratePulses: Boolean = false,
     audioVolume: Double = 1.0,
     startCallback: (PlaybackStart) -> Unit = {},
     completionCallback: () -> Unit
@@ -90,6 +91,7 @@ Plays an .ahap file, and returns a callback that aborts the playback.
 - `seekMillis`: Where to start playing, in milliseconds after the start of the playback.
 - `amplitudeScale`, `durationScale`: What to multiply the amplitudes and durations of the haptics with. `durationScale` stretches the audio too, by 0.5 to 2, keeping its pitch.
 - `frequencyOffset`: What to add to the frequencies of the haptics, from -1 to 1. They stay from 0 to 1.
+- `accuratePulses`: Whether transient events play as primitives on levels 1, 2 and 4, with the vibration silent around each for about a tenth of a second, rather than as short bursts among it.
 - `audioVolume`: The volume of the audio, from 0 for silence to 1 for the volumes the file sets.
 - `startCallback`: Called when the playback starts, once its audio is heard, with the `PlaybackStart` that what plays along can follow, such as the [video views](https://github.com/HapticlabsIO/android-haptics-engine#video-views) of `io.hapticlabs:haptics-engine-video`.
 - `completionCallback`: Called when the playback is complete or aborted.

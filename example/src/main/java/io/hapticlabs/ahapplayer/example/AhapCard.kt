@@ -51,6 +51,7 @@ fun AhapCard(ahap: ExampleAhap, options: PlayOptions, log: (String) -> Unit) {
             amplitudeScale = options.amplitudeScale,
             frequencyOffset = options.frequencyOffset,
             durationScale = options.durationScale,
+            accuratePulses = options.accuratePulses,
             audioVolume = options.audioVolume,
             // Once the audio is heard, which takes longer unless the .ahap file is preloaded
             startCallback = { log("${ahap.name} started after ${SystemClock.uptimeMillis() - playUptimeMillis} ms") },

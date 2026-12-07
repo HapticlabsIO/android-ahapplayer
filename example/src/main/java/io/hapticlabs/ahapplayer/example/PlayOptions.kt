@@ -11,9 +11,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
@@ -28,6 +30,7 @@ data class PlayOptions(
     val amplitudeScale: Double = 1.0,
     val frequencyOffset: Double = 0.0,
     val durationScale: Double = 1.0,
+    val accuratePulses: Boolean = false,
     val audioVolume: Double = 1.0,
 )
 
@@ -82,6 +85,16 @@ fun PlayOptionsCard(options: PlayOptions, deviceHapticSupportLevel: Int, onOptio
                     "and the audio drift apart.",
                 style = MaterialTheme.typography.bodySmall,
             )
+            LabeledSwitch("Accurate pulses", options.accuratePulses) {
+                onOptionsChange(options.copy(accuratePulses = it))
+            }
+            Text(
+                "On levels 1, 2 and 4, plays pulses as click, tick and low tick primitives, with the " +
+                    "vibration silent around each for about a tenth of a second, instead of as short " +
+                    "bursts among it. The haptics engine of the OS plays them on top of the vibration " +
+                    "either way.",
+                style = MaterialTheme.typography.bodySmall,
+            )
             ChoiceSlider("Audio volume", AUDIO_VOLUME_CHOICES, options.audioVolume, ::formatPercentage) {
                 onOptionsChange(options.copy(audioVolume = it))
             }
@@ -114,5 +127,16 @@ private fun <T> ChoiceSlider(
             // The positions between the ends
             steps = choices.size - 2,
         )
+    }
+}
+
+/**
+ * A switch with [label] in front of it.
+ */
+@Composable
+private fun LabeledSwitch(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
     }
 }

@@ -49,7 +49,7 @@ internal data class Vibration(
 }
 
 /**
- * The impulse of a transient event: one period of its frequency, which plays as a short primitive.
+ * The impulse of a transient event: one period of its frequency, which the engine plays as a pulse.
  */
 internal data class Pulse(
     override val start: Double,

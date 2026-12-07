@@ -78,6 +78,7 @@ fun ExampleScreen() {
         ) {
             Text("AhapPlayer", style = MaterialTheme.typography.headlineMedium)
             Text(describe(ahapPlayer.hapticsCapabilities))
+            Text(describe(ahapPlayer.frequencyRange))
             PlayOptionsCard(options, ahapPlayer.hapticsCapabilities.hapticSupportLevel) { options = it }
             Text("Play several .ahap files at once to mix their haptics.")
             for (ahap in EXAMPLE_AHAPS) {

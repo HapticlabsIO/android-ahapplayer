@@ -15,7 +15,7 @@ val EXAMPLE_AHAPS = listOf(
     ExampleAhap(
         "Heartbeat",
         "heartbeat.ahap",
-        "Transient events, which play as click, tick and low tick primitives.",
+        "Transient events, which play as pulses: short bursts, or click, tick and low tick primitives with accurate pulses.",
     ),
     ExampleAhap(
         "Envelopes",
@@ -30,6 +30,7 @@ val EXAMPLE_AHAPS = listOf(
     ExampleAhap(
         "Studio export",
         "studio-export/track.ahap",
-        "As Hapticlabs Studio exports a track: an .ahap file that plays along with a second one, and its audio.",
+        "As Hapticlabs Studio exports a track: an .ahap file that plays along with a second one, and its " +
+            "audio. Its transients play during the second file's vibration, which accurate pulses silence around them.",
     ),
 )
