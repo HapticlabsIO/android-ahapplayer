@@ -1,0 +1,35 @@
+[versions]
+# haptics-engine's, as Gradle doesn't allow different versions in one build
+agp = "9.2.1"
+# The version AGP requires
+kotlin = "2.2.10"
+jreleaser = "1.15.0"
+hapticsEngine = "0.1.0"
+junit = "4.13.2"
+# Only for unit tests on the JVM: on devices, Android brings org.json
+json = "20240303"
+junitVersion = "1.2.1"
+testRunner = "1.6.1"
+# For the example app
+coreKtx = "1.16.0"
+activityCompose = "1.10.1"
+composeBom = "2025.06.00"
+
+[libraries]
+haptics-engine = { group = "io.hapticlabs", name = "haptics-engine", version.ref = "hapticsEngine" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+json = { group = "org.json", name = "json", version.ref = "json" }
+ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "testRunner" }
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+
+[plugins]
+android-library = { id = "com.android.library", version.ref = "agp" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+jreleaser = { id = "org.jreleaser", version.ref = "jreleaser" }

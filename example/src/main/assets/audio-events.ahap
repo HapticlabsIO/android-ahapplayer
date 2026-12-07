@@ -1,0 +1,24 @@
+{
+  "Version": 1.0,
+  "Metadata": {
+    "Project": "android-ahapplayer example",
+    "Description": "Three chimes at their own times and volumes, the last one cut short, each with a transient."
+  },
+  "Pattern": [
+    { "Event": { "Time": 0.0, "EventType": "AudioCustom", "EventWaveformPath": "chime.wav", "EventParameters": [
+      { "ParameterID": "AudioVolume", "ParameterValue": 1.0 } ] } },
+    { "Event": { "Time": 0.0, "EventType": "HapticTransient", "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 1.0 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.5 } ] } },
+    { "Event": { "Time": 0.4, "EventType": "AudioCustom", "EventWaveformPath": "chime.wav", "EventParameters": [
+      { "ParameterID": "AudioVolume", "ParameterValue": 0.5 } ] } },
+    { "Event": { "Time": 0.4, "EventType": "HapticTransient", "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 0.5 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.5 } ] } },
+    { "Event": { "Time": 1.2, "EventType": "AudioCustom", "EventWaveformPath": "chime.wav", "EventDuration": 0.15, "EventParameters": [
+      { "ParameterID": "AudioVolume", "ParameterValue": 1.0 } ] } },
+    { "Event": { "Time": 1.2, "EventType": "HapticTransient", "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 1.0 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 1.0 } ] } }
+  ]
+}

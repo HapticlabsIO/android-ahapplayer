@@ -1,0 +1,21 @@
+{
+  "Version": 1,
+  "Metadata": {
+    "Project": "Example",
+    "Created": "03 December 2026",
+    "Description": "A Hapticlabs Track converted to an AHAP file.\nPROJECT_NAME=Example\nTRACK_NAME=Track\nTOTAL_DURATION=2\nAUDIO_FILES=[chime.wav]\nAHAP_FILES=[pattern_2_track.ahap]\nABSOLUTE_FREQUENCIES=1"
+  },
+  "Pattern": [
+    { "Event": { "Time": 0, "EventDuration": 0.6, "EventType": "AudioCustom", "EventWaveformPath": "chime.wav", "EventParameters": [
+      { "ParameterID": "AudioVolume", "ParameterValue": 1 } ] } },
+    { "Event": { "EventType": "HapticContinuous", "Time": 0, "EventDuration": 1, "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 0.5 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.3 } ] } },
+    { "Event": { "EventType": "HapticTransient", "Time": 1.25, "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 1 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.7 } ] } },
+    { "Event": { "EventType": "HapticTransient", "Time": 1.5, "EventParameters": [
+      { "ParameterID": "HapticIntensity", "ParameterValue": 1 },
+      { "ParameterID": "HapticSharpness", "ParameterValue": 0.7 } ] } }
+  ]
+}
