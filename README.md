@@ -4,7 +4,7 @@
 
 ## Library installation
 
-The library isn't on Maven Central yet. Once it is, add it to your app level `build.gradle.kts`' `dependencies`:
+Add it to your app level `build.gradle.kts`' `dependencies`:
 
 ```kotlin
 dependencies {
@@ -126,9 +126,19 @@ The frequencies in hertz, from `minHz` to `maxHz`, that the device's actuator pl
 
 ## Development
 
-- `haptics-engine` isn't on Maven Central yet. Build against a checkout of [android-haptics-engine](https://github.com/HapticlabsIO/android-haptics-engine) by passing its path, as in `./gradlew -PhapticsEngineDir=../android-haptics-engine testDebugUnitTest`, or set the property in `~/.gradle/gradle.properties`. While that checkout pins a `hapticlabsplayer-core` version that isn't released yet, also pass `-PhapticlabsAndroidPackageDir=` with a checkout of [HapticlabsAndroidPackage](https://github.com/HapticlabsIO/android-example) and its submodules.
+- To build against a local `haptics-engine` instead of the published one, for changes not released yet, pass the path of an [android-haptics-engine](https://github.com/HapticlabsIO/android-haptics-engine) checkout, as in `./gradlew -PhapticsEngineDir=../android-haptics-engine testDebugUnitTest`, or set the property in `~/.gradle/gradle.properties`. Gradle doesn't allow different plugin versions in one build, so the Android Gradle plugin and Kotlin versions in [gradle/libs.versions.toml](gradle/libs.versions.toml) have to be the engine's. While that checkout pins a `hapticlabsplayer-core` version that isn't released yet, also pass `-PhapticlabsAndroidPackageDir=` with a checkout of [HapticlabsAndroidPackage](https://github.com/HapticlabsIO/android-example) and its submodules.
 - `./gradlew testDebugUnitTest` runs the unit tests. They cover reading .ahap files, parameter curves, envelopes, turning events into layers, pulses and media, and the example app's descriptions.
 - `./gradlew :connectedDebugAndroidTest` runs the instrumentation tests on a device or emulator. They read the metadata of the example app's .ahap files and play them on every haptic support level, muted and with their haptics scaled down.
+- [The CI workflow](.github/workflows/ci.yml) builds, lints, runs the unit tests and stages the publication for each pull request to `main`. It doesn't run the instrumentation tests, which need a device.
+
+## Releasing
+
+A new `version` in [gradle.properties](gradle.properties) on `main` gets released by [the release workflow](.github/workflows/release.yml): it deploys the library to Maven Central with JReleaser, then tags the commit and creates a GitHub release. A deploy that fails leaves no tag, so running the workflow manually on `main` retries it. That's also how to release a version that is already in `gradle.properties`. The deploy needs these secrets, the same as `haptics-engine`'s:
+
+| Secret | Content |
+|---|---|
+| `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` | Maven Central Portal user token for the `io.hapticlabs` namespace |
+| `GPG_PUBLIC_KEY`, `GPG_SECRET_KEY`, `GPG_PASSPHRASE` | Armored key pair and passphrase to sign the artifacts with |
 
 ## About Hapticlabs
 

@@ -1,9 +1,11 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jreleaser.model.Active
 
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     `maven-publish`
+    alias(libs.plugins.jreleaser)
     // For the example app
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
@@ -12,6 +14,8 @@ plugins {
 description = "A module to play .ahap haptic files with their audio on Android"
 
 val repositoryPath = "github.com/HapticlabsIO/android-ahapplayer"
+// Where publish stages the publication for the Maven Central deploy
+val stagingRepository = layout.buildDirectory.dir("staging-deploy")
 
 kotlin {
     compilerOptions {
@@ -68,6 +72,12 @@ publishing {
                         url = "https://$repositoryPath/blob/main/LICENSE.txt"
                     }
                 }
+                developers {
+                    developer {
+                        id = "robot-controller"
+                        name = "Michi"
+                    }
+                }
                 scm {
                     connection = "scm:git:git://$repositoryPath.git"
                     developerConnection = "scm:git:git://$repositoryPath.git"
@@ -77,6 +87,39 @@ publishing {
 
             afterEvaluate {
                 from(components["release"])
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            url = stagingRepository.get().asFile.toURI()
+        }
+    }
+}
+
+jreleaser {
+    project {
+        copyright = "Copyright (c) 2026 Hapticlabs GmbH"
+    }
+    signing {
+        active = Active.ALWAYS
+        armored = true
+    }
+    deploy {
+        maven {
+            mavenCentral.create("sonatype") {
+                active = Active.ALWAYS
+                url = "https://central.sonatype.com/api/v1/publisher"
+                stagingRepository(stagingRepository.get().toString())
+                setAuthorization("Basic")
+                namespace = "io.hapticlabs"
+                applyMavenCentralRules = false
+                sign = true
+                checksums = true
+                sourceJar = true
+                javadocJar = true
+                retryDelay = 60
             }
         }
     }

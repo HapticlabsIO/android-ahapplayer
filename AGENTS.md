@@ -4,9 +4,10 @@ Android library `io.hapticlabs:ahapplayer`, which plays .ahap files (Apple's Cor
 
 ## Commands
 
-- `./gradlew testDebugUnitTest lintDebug :example:compileDebugKotlin -PhapticsEngineDir=<android-haptics-engine checkout>` runs the JVM unit tests of the library and the example app and lint, and compiles the example app. The engine isn't on Maven Central yet, so `hapticsEngineDir` is needed. Add `-PhapticlabsAndroidPackageDir=<HapticlabsAndroidPackage checkout>` while the engine pins a hapticlabsplayer-core version that isn't released yet: a checkout that has that version, or the engine doesn't compile.
-- `./gradlew :example:assembleDebug` with the same properties builds the example app, and with it the engine's native code, which fetches libogg, libvorbis and Sonic from GitHub.
-- `./gradlew :connectedDebugAndroidTest` with the same properties runs `AhapPlayerTest` on a connected device: it reads the metadata of the example app's .ahap files, which are its assets, and plays them on every haptic support level, muted and scaled down.
+- `./gradlew testDebugUnitTest lintDebug :example:compileDebugKotlin` runs the JVM unit tests of the library and the example app and lint, and compiles the example app. `./gradlew build publish` is what CI runs on pull requests: it also stages the publication in `build/staging-deploy/`.
+- `./gradlew :connectedDebugAndroidTest` runs `AhapPlayerTest` on a connected device: it reads the metadata of the example app's .ahap files, which are its assets, and plays them on every haptic support level, muted and scaled down.
+- The build uses the published engine. `-PhapticsEngineDir=<android-haptics-engine checkout>` builds against a checkout instead, for engine changes not released yet, which then also builds the engine's native code. Add `-PhapticlabsAndroidPackageDir=<HapticlabsAndroidPackage checkout>` while that checkout pins a hapticlabsplayer-core version that isn't released yet, or the engine doesn't compile.
+- Releasing: bumping `version` in `gradle.properties` on main deploys to Maven Central, tags and creates a GitHub release, as README's Releasing section describes.
 
 ## Layout
 
