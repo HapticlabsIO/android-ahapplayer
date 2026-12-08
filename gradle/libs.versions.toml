@@ -4,7 +4,7 @@ agp = "9.2.1"
 # The version AGP requires
 kotlin = "2.2.10"
 jreleaser = "1.15.0"
-hapticsEngine = "0.1.0"
+hapticsEngine = "0.1.1"
 junit = "4.13.2"
 # Only for unit tests on the JVM: on devices, Android brings org.json
 json = "20240303"
